@@ -1,0 +1,13 @@
+# monitoring/prometheus.yml
+# Prometheus configuration — scrapes metrics from the todo app
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'todo-app'
+    static_configs:
+      - targets: ['host.docker.internal:3000']   # use localhost:3000 if not in Docker
+    metrics_path: '/metrics'
+    scrape_interval: 10s
